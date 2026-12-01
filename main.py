@@ -106,10 +106,6 @@ def r(b,s,Q,h):
    B=cb;S2=cs;S3=cc
    if cs>=99000:break
   except X:break
- for v,z in S3.items():
-  if z>=S2-25 and v!=B:
-   b2=bytearray(b);P(b2,v,s)
-   if(bytes(b2),-s)not in h:return v,S2
  return B,S2
 def Y(o):
  p=o.split()
