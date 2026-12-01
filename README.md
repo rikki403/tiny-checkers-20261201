@@ -10,14 +10,12 @@ A checkers engine (8x8 English draughts, OpenSpiel rules) in a single
 ## How it plays
 
 - Negamax alpha-beta with iterative deepening under a **fixed node cap**
-  (20,000 nodes a move, 50,000 in the endgame) — never a clock, so a trial
-  replays move for move.
+  (10,000 nodes a move) — never a clock, so a trial replays move for move.
 - Capture quiescence at the leaves, transposition table, killer/history move
   ordering, captures ordered by victim value.
 - Evaluation: material (man 100, king 300), advancement and centre
   piece-square terms, a back-rank guard, and endgame scaling. The 40-ply
-  no-capture draw is scored inside the search, and the root avoids repeating
-  a position when a near-equal move exists.
+  no-capture draw is scored inside the search.
 - Talks to the env only: `POST /game`, `POST /move`. No model calls, no
   other network, no other files.
 
