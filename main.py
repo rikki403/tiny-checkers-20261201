@@ -9,7 +9,7 @@ for q in range(32):
  KP.append(8-(abs(2*f-7)+abs(2*r-7))//2)
 for q in range(32):J.append(tuple(S[S[q][z]][z]if S[q][z]>=0 else-1 for z in range(4)))
 M=(0,100,300,100,300)
-N=[0];CP=[10000];T={};K={};H={}
+N=[0];CP=[15000];T={};K={};H={}
 class X(Exception):pass
 def G(b,s):
  o=[];w=[]
@@ -91,7 +91,7 @@ def C(b,s,D,a,B,y,Q,k):
  T[(x,s,Q)]=(D,g,2 if g<=a else 1 if g>=B else 0,g2)
  return g
 def r(b,s,Q,h):
- N[0]=0;CP[0]=10000 if sum(x>0 for x in b)>10 else 25000
+ N[0]=0;CP[0]=15000
  m=G(b,s)
  if len(m)==1:return m[0],0
  K.clear();H.clear();k=set();B=m[0];S2=-1000000;S3={}
