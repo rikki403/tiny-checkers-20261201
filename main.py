@@ -5,11 +5,11 @@ S=[];J=[];MP=[];KP=[]
 for q in range(32):
  r=q>>2;f=(q&3)*2+(r&1)
  S.append(tuple((r+d)*4+((f+c)>>1)if 0<=f+c<8 and 0<=r+d<8 else-1 for c,d in((-1,1),(1,1),(-1,-1),(1,-1))))
- MP.append(5*r+int("00244200"[f])+(6 if r==0 else 0))
- KP.append(8-(abs(2*f-7)+abs(2*r-7))//2)
+ MP.append(4*r+r*r//3+int("00244200"[f])+(6 if r==0 else 0))
+ KP.append(16-(abs(2*f-7)+abs(2*r-7)))
 for q in range(32):J.append(tuple(S[S[q][z]][z]if S[q][z]>=0 else-1 for z in range(4)))
 M=(0,100,300,100,300)
-N=[0];CP=[10000];T={};K={};H={}
+N=[0];CP=[15000];T={};K={};H={}
 class X(Exception):pass
 def G(b,s):
  o=[];w=[]
@@ -46,7 +46,7 @@ def V(b,s):
   d+=1
   if p<=2:a+=M[p];c+=MP[q] if p==1 else KP[q]
   else:a-=M[p];c-=MP[31-q] if p==3 else KP[31-q]
- return(a+c+a*(24-d)//96)*s
+ return(a+c+6+a*(24-d)//96)*s
 def O(b,s,m,t,y):
  def w(v):
   p,c=v;z=0
@@ -90,20 +90,20 @@ def C(b,s,D,a,B,y,Q,k):
  if len(T)>200000:T.clear()
  T[(x,s,Q)]=(D,g,2 if g<=a else 1 if g>=B else 0,g2)
  return g
-def r(b,s,Q,h):
- N[0]=0;CP[0]=10000
+def r(b,s,Q):
+ N[0]=0;CP[0]=15000
  m=G(b,s)
  if len(m)==1:return m[0],0
- K.clear();H.clear();k=set();B=m[0];S2=-1000000;S3={}
+ K.clear();H.clear();k=set();B=m[0];S2=-1000000
  for D in range(1,33):
   try:
-   O(b,s,m,None,0);a=-1000000;cb=None;cs=-1000000;cc={}
+   O(b,s,m,None,0);a=-1000000;cb=None;cs=-1000000
    for v in m:
     b2=bytearray(b);P(b2,v,s);nq=0 if v[1] else Q+1
-    z=-C(b2,-s,D-1,-1000000,-a,1,nq,k);cc[v]=z
+    z=-C(b2,-s,D-1,-1000000,-a,1,nq,k)
     if z>cs:cs=z;cb=v
     if z>a:a=z
-   B=cb;S2=cs;S3=cc
+   B=cb;S2=cs
    if cs>=99000:break
   except X:break
  return B,S2
@@ -120,20 +120,18 @@ def post(p,d):
  raise Exception
 def main():
  if not U:sys.exit(1)
- h=set();cg=None
+ cg=None
  while True:
   g=post("/game",{})
   if g.get("status")=="done":break
   if g.get("game")!=cg:cg=g.get("game");T.clear()
   while g.get("status")=="your_move":
-   b,s,Q=Y(g["position"]);h.add((bytes(b),s))
-   mv,sc=r(b,s,Q,h)
+   b,s,Q=Y(g["position"])
+   mv,sc=r(b,s,Q)
    ms="".join(F[(x&3)*2+((x>>2)&1)]+str((x>>2)+1)for x in mv[0])
-   print(g["game"],ms,sc,N[0],file=sys.stderr)
+   print(g["game"],ms,sc,file=sys.stderr)
    try:g=post("/move",{"game":g["game"],"move":ms})
    except ue.HTTPError:
     g=post("/game",{})
     if g.get("status")=="your_move":g=post("/move",{"game":g["game"],"move":g["legal_moves"][0]})
-   if g.get("position"):
-    b2,s2,_=Y(g["position"]);h.add((bytes(b2),s2))
 if __name__=="__main__":main()
