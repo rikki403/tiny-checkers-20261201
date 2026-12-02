@@ -8,7 +8,7 @@ for q in range(32):
  MP.append(4*r+r*r//3+int("00244200"[f])+(6 if r==0 else 0))
  KP.append(16-(abs(2*f-7)+abs(2*r-7)))
 for q in range(32):J.append(tuple(S[S[q][z]][z]if S[q][z]>=0 else-1 for z in range(4)))
-M=(0,100,300,100,300)
+M=(0,100,200,100,200)
 N=[0];CP=[15000];T={};K={};H={}
 class X(Exception):pass
 def G(b,s):
